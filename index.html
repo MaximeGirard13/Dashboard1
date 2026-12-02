@@ -528,8 +528,6 @@
         </div>
       </div>
     </div>
-
-    <div class="status-msg" id="onectaStatus">⚙️ pour lier ton compte Onecta</div>
   </div>
 
   <!-- CARTE 5 : PAC AIR/EAU & VOLET ANIMÉ (32s) -->
@@ -820,9 +818,9 @@
       pill.textContent = 'JOUR J';
     } else if (daysUntil === 1) {
       card.className = 'trash-card trash-urgent';
-      main.textContent = 'Sortir le bac ce soir !';
+      main.textContent = 'Sortir la poubelle ce soir !';
       sub.textContent = 'Collecte demain (' + nextStr + ')';
-      pill.textContent = 'DEMAIN';
+      pill.textContent = 'J-' + daysUntil;
     } else {
       card.className = 'trash-card';
       main.textContent = 'Bac jaune dans ' + daysUntil + ' j';
