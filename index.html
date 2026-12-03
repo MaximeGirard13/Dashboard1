@@ -17,6 +17,7 @@
     --orange: #fb923c;
     --green: #4ade80;
     --red: #f87171;
+    --pink: #f472b6;
   }
 
   * {
@@ -309,12 +310,11 @@
 
   .status-msg { font-size: 0.64rem; color: var(--muted); margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex-shrink: 0; }
 
-  /* ==================== CARTES 6 & 7 : FINANCE ==================== */
+  /* ==================== CARTE 6 : FINANCE (AIR LIQUIDE) ==================== */
   .fin-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-shrink: 0; }
   .fin-brand { display: flex; align-items: center; gap: 7px; min-width: 0; }
   .fin-logo { width: 30px; height: 30px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.85rem; flex-shrink: 0; }
   .logo-ai { background: rgba(56, 189, 248, 0.16); color: var(--accent); border: 1px solid rgba(56, 189, 248, 0.4); }
-  .logo-btc { background: rgba(251, 146, 60, 0.16); color: var(--orange); border: 1px solid rgba(251, 146, 60, 0.4); font-size: 1rem; }
   .fin-name { font-weight: 700; font-size: 0.82rem; white-space: nowrap; }
   .fin-ticker { font-size: 0.64rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
@@ -331,6 +331,124 @@
   .fin-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; flex-shrink: 0; }
   .fin-stat { background: var(--card-soft); border-radius: 7px; padding: 4px 6px; font-size: 0.62rem; color: var(--muted); min-width: 0; }
   .fin-stat strong { display: block; color: var(--text); font-size: 0.72rem; margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  /* ==================== CARTE 7 : AGENDA ANNIVERSAIRES ==================== */
+  .bday-hero {
+    flex-shrink: 0;
+    padding: 8px 10px;
+    border-radius: 11px;
+    background: linear-gradient(135deg, rgba(244, 114, 182, 0.14), rgba(23, 26, 36, 0.96));
+    border: 1px solid rgba(244, 114, 182, 0.35);
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+  .bday-hero.bday-today {
+    background: linear-gradient(135deg, rgba(74, 222, 128, 0.25), rgba(250, 204, 21, 0.22));
+    border: 1.5px solid var(--yellow);
+    box-shadow: 0 0 16px rgba(250, 204, 21, 0.22);
+    animation: pulse 2s infinite;
+  }
+  .bday-hero.bday-soon {
+    background: linear-gradient(135deg, rgba(251, 146, 60, 0.22), rgba(23, 26, 36, 0.96));
+    border-color: var(--orange);
+  }
+  .bday-ico {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    background: rgba(244, 114, 182, 0.18);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+    flex-shrink: 0;
+  }
+  .bday-hero-info { flex: 1; min-width: 0; }
+  .bday-hero-kicker {
+    font-size: 0.58rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--pink);
+    font-weight: 700;
+  }
+  .bday-today .bday-hero-kicker { color: var(--yellow); }
+  .bday-hero-name {
+    font-size: 0.86rem;
+    font-weight: 800;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .bday-hero-date {
+    font-size: 0.66rem;
+    color: var(--muted);
+    text-transform: capitalize;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .bday-pill {
+    padding: 3px 7px;
+    border-radius: 999px;
+    font-size: 0.64rem;
+    font-weight: 800;
+    background: rgba(244, 114, 182, 0.2);
+    color: var(--pink);
+    flex-shrink: 0;
+  }
+  .bday-today .bday-pill { background: var(--yellow); color: #111318; }
+  .bday-soon .bday-pill { background: rgba(251, 146, 60, 0.25); color: var(--orange); }
+
+  .bday-list {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    gap: 4px;
+    margin-top: 6px;
+    overflow: hidden;
+  }
+  .bday-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    background: var(--card-soft);
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    border-radius: 8px;
+    padding: 5px 8px;
+    font-size: 0.72rem;
+    min-height: 0;
+  }
+  .bday-row-left { min-width: 0; flex: 1; display: flex; align-items: baseline; gap: 6px; }
+  .bday-row-name { font-weight: 700; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bday-row-date { font-size: 0.64rem; color: var(--muted); white-space: nowrap; flex-shrink: 0; }
+  .bday-row-tag {
+    font-size: 0.63rem;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 6px;
+    background: #11131a;
+    color: var(--accent);
+    flex-shrink: 0;
+  }
+  .bday-empty {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 0.7rem;
+    color: var(--muted);
+    padding: 8px;
+    background: var(--card-soft);
+    border-radius: 9px;
+    margin-top: 6px;
+    line-height: 1.35;
+  }
 
   /* ==================== CARTE 8 : RADAR WINDY RECADRÉ SANS LOGO ==================== */
   .radar-native-wrap {
@@ -352,12 +470,15 @@
     border: 0;
   }
 
-  /* ==================== MODAL ONECTA ==================== */
+  /* ==================== MODALES ==================== */
   .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.85); z-index: 999; align-items: center; justify-content: center; padding: 14px; }
-  .modal { background: #151821; border: 1px solid var(--border); border-radius: 16px; padding: 16px; max-width: 460px; width: 100%; max-height: 92dvh; overflow-y: auto; user-select: text; }
+  .modal { background: #151821; border: 1px solid var(--border); border-radius: 16px; padding: 16px; max-width: 480px; width: 100%; max-height: 92dvh; overflow-y: auto; user-select: text; }
   .modal h3 { margin-bottom: 8px; font-size: 1rem; }
   .modal label { display: block; font-size: 0.78rem; color: var(--muted); margin-top: 8px; margin-bottom: 3px; }
-  .modal input, .modal select { width: 100%; padding: 8px 9px; border-radius: 8px; border: 1px solid var(--border); background: #0d0f14; color: var(--text); font-size: 0.85rem; user-select: text; }
+  .modal input, .modal select, .modal textarea {
+    width: 100%; padding: 8px 9px; border-radius: 8px; border: 1px solid var(--border);
+    background: #0d0f14; color: var(--text); font-size: 0.83rem; font-family: inherit; user-select: text;
+  }
   .modal-actions { display: flex; gap: 8px; margin-top: 12px; }
 </style>
 </head>
@@ -528,6 +649,8 @@
         </div>
       </div>
     </div>
+
+    <div class="status-msg" id="onectaStatus">⚙️ pour lier ton compte Onecta</div>
   </div>
 
   <!-- CARTE 5 : PAC AIR/EAU & VOLET ANIMÉ (32s) -->
@@ -625,44 +748,32 @@
     </div>
   </div>
 
-  <!-- CARTE 7 : BITCOIN -->
+  <!-- CARTE 7 : AGENDA ANNIVERSAIRES (REMPLACE BITCOIN) -->
   <div class="card">
     <div class="card-title">
-      <span>Crypto • Direct</span>
+      <span>Agenda • Anniversaires</span>
       <div>
-        <span id="btcSyncTime" style="font-size:0.65rem">--:--</span>
-        <button class="cfg-btn" onclick="fetchBitcoin()" title="Actualiser">🔄</button>
+        <span id="bdaySyncState" style="font-size:0.63rem">● Local</span>
+        <button class="cfg-btn" onclick="syncBirthdays()" title="Actualiser l'agenda">🔄</button>
+        <button class="cfg-btn" onclick="openBdayModal()" title="Connecter Agenda">⚙️</button>
       </div>
     </div>
 
-    <div class="fin-top">
-      <div class="fin-brand">
-        <div class="fin-logo logo-btc">₿</div>
-        <div style="min-width:0">
-          <div class="fin-name">Bitcoin</div>
-          <div class="fin-ticker" id="btcUsdSub">BTC/EUR • -- $</div>
-        </div>
+    <div class="bday-hero" id="bdayHero">
+      <div class="bday-ico" id="bdayHeroIco">🎂</div>
+      <div class="bday-hero-info">
+        <div class="bday-hero-kicker" id="bdayHeroKicker">Prochain anniversaire</div>
+        <div class="bday-hero-name" id="bdayHeroName">Aucun configuré</div>
+        <div class="bday-hero-date" id="bdayHeroDate">Appuie sur ⚙️ pour lier Google Agenda</div>
       </div>
+      <div class="bday-pill" id="bdayHeroPill">--</div>
     </div>
 
-    <div class="fin-price-row">
-      <div class="fin-price" id="btcPrice">-- €</div>
-      <div class="fin-change chg-up" id="btcChange">-- %</div>
+    <div id="bdayListWrap" class="bday-empty">
+      Lie ton adresse iCal Google Agenda (.ics) ou ajoute tes dates via ⚙️
     </div>
 
-    <div class="spark-box">
-      <svg class="spark-svg" id="btcSpark" viewBox="0 0 260 70" preserveAspectRatio="none"></svg>
-      <div class="spark-caption">
-        <span>7 jours</span>
-        <span id="btcRange7d">-- € / -- €</span>
-      </div>
-    </div>
-
-    <div class="fin-stats">
-      <div class="fin-stat">Bas 24h<strong id="btcLow">-- €</strong></div>
-      <div class="fin-stat">Haut 24h<strong id="btcHigh">-- €</strong></div>
-      <div class="fin-stat">Var. 24h<strong id="btcDiffEur">-- €</strong></div>
-    </div>
+    <div class="status-msg" id="bdayStatus">Synchronisation automatique</div>
   </div>
 
   <!-- CARTE 8 : RADAR WINDY RECADRÉ SANS LOGO -->
@@ -675,6 +786,34 @@
     </div>
   </div>
 
+</div>
+
+<!-- MODAL CONFIGURATION AGENDA ANNIVERSAIRES -->
+<div class="modal-backdrop" id="bdayModal">
+  <div class="modal">
+    <h3>🎂 Connexion Agenda Anniversaires</h3>
+    <p style="font-size:0.75rem;color:var(--muted);line-height:1.38">
+      Colle l'<strong>Adresse secrète au format iCal (.ics)</strong> de ton Google Agenda (ou l'URL Web App Google Apps Script si tes anniversaires viennent de Google Contacts).
+    </p>
+
+    <label>URL Agenda (.ics ou JSON Apps Script)</label>
+    <input id="cfgBdayUrl" placeholder="https://calendar.google.com/calendar/ical/.../basic.ics">
+
+    <label>Mode de détection dans l'agenda</label>
+    <select id="cfgBdayFilter">
+      <option value="all">Agenda dédié (tous les événements sont des anniversaires)</option>
+      <option value="keyword">Agenda principal (filtrer les mots : Anniversaire, Anniv, 🎂)</option>
+    </select>
+
+    <label>Ajouts manuels complémentaires (1 par ligne : JJ/MM Prénom Année optionnelle)</label>
+    <textarea id="cfgBdayManual" rows="4" placeholder="14/03 Evan 2016&#10;25/07 Sophie 1988"></textarea>
+
+    <div class="status-msg" id="bdayModalMsg" style="margin-top:8px"></div>
+    <div class="modal-actions">
+      <button class="btn btn-open" style="flex:1;padding:9px" onclick="saveBdayConfig()">Enregistrer & Synchroniser</button>
+      <button class="btn" style="padding:9px 14px" onclick="closeBdayModal()">Fermer</button>
+    </div>
+  </div>
 </div>
 
 <!-- MODAL CONFIGURATION DAIKIN ONECTA -->
@@ -760,7 +899,7 @@
       + '<path d="M' + pts.join(' L') + '" fill="none" stroke="' + stroke + '" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>';
   }
 
-  // ==================== 1. HORLOGES & POUBELLE JAUNE ====================
+  // ==================== 1. HORLOGES & POUBELLE JAUNE (10 DÉCEMBRE 2026) ====================
   function initAnalogClockFace() {
     let ticksHtml = '';
     let numsHtml = '';
@@ -777,6 +916,8 @@
     document.getElementById('clockTicks').innerHTML = ticksHtml;
     document.getElementById('clockNumbers').innerHTML = numsHtml;
   }
+
+  let lastRenderedDay = -1;
 
   function updateClockAndTrash() {
     const now = new Date();
@@ -799,7 +940,7 @@
     if (wf) wf.className = (h >= 7 && h < 19) ? 'window-frame' : 'window-frame night';
 
     const todayUTC = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
-    const refUTC = Date.UTC(2026, 11, 10);
+    const refUTC = Date.UTC(2026, 11, 10); // Jeudi 10 décembre 2026
     const diffDays = Math.round((todayUTC - refUTC) / 86400000);
     const daysUntil = (14 - (((diffDays % 14) + 14) % 14)) % 14;
 
@@ -818,15 +959,21 @@
       pill.textContent = 'JOUR J';
     } else if (daysUntil === 1) {
       card.className = 'trash-card trash-urgent';
-      main.textContent = 'Sortir la poubelle ce soir !';
+      main.textContent = 'Sortir le bac ce soir !';
       sub.textContent = 'Collecte demain (' + nextStr + ')';
-      pill.textContent = 'J-' + daysUntil;
+      pill.textContent = 'DEMAIN';
     } else {
       card.className = 'trash-card';
       main.textContent = 'Bac jaune dans ' + daysUntil + ' j';
       sub.textContent = 'Prochaine : ' + nextStr;
       pill.textContent = 'J-' + daysUntil;
     }
+
+    // Recalcul automatique des anniversaires à minuit
+    if (lastRenderedDay !== -1 && lastRenderedDay !== now.getDate()) {
+      renderBirthdays();
+    }
+    lastRenderedDay = now.getDate();
   }
 
   setInterval(function() {
@@ -979,7 +1126,7 @@
   const SHUTTER_DURATION_MS = 32000;
   let shPct = Number(localStorage.getItem('shutter_open_pct'));
   if (isNaN(shPct)) shPct = 100;
-  let shMove = 0; // +1 ouverture, -1 fermeture, 0 arrêt
+  let shMove = 0;
   let shTimer = null;
 
   function updateShutterUI() {
@@ -1006,27 +1153,15 @@
 
   function setShutterDirection(dir) {
     shMove = dir;
-    if (shTimer) {
-      clearInterval(shTimer);
-      shTimer = null;
-    }
+    if (shTimer) { clearInterval(shTimer); shTimer = null; }
     updateShutterUI();
 
     if (shMove !== 0) {
       const stepPct = (100 / (SHUTTER_DURATION_MS / 100)) * shMove;
       shTimer = setInterval(function() {
         shPct += stepPct;
-        if (shPct >= 100) {
-          shPct = 100;
-          shMove = 0;
-          clearInterval(shTimer);
-          shTimer = null;
-        } else if (shPct <= 0) {
-          shPct = 0;
-          shMove = 0;
-          clearInterval(shTimer);
-          shTimer = null;
-        }
+        if (shPct >= 100) { shPct = 100; shMove = 0; clearInterval(shTimer); shTimer = null; }
+        else if (shPct <= 0) { shPct = 0; shMove = 0; clearInterval(shTimer); shTimer = null; }
         localStorage.setItem('shutter_open_pct', String(Math.round(shPct)));
         updateShutterUI();
       }, 100);
@@ -1064,7 +1199,7 @@
     }
   }
 
-  // ==================== 4. AIR LIQUIDE (ROBUSTE) & BITCOIN ====================
+  // ==================== 4. AIR LIQUIDE (ROBUSTE) ====================
   async function fetchWithTimeout(url, ms) {
     const ctrl = new AbortController();
     const timer = setTimeout(function() { ctrl.abort(); }, ms);
@@ -1174,49 +1309,294 @@
     }
   }
 
-  async function fetchBitcoin() {
-    try {
-      const [tEurRes, tUsdRes, kRes] = await Promise.all([
-        fetch('https://api.binance.com/api/v3/ticker/24hr?symbol=BTCEUR'),
-        fetch('https://api.binance.com/api/v3/ticker/price?symbol=BTCUSDT'),
-        fetch('https://api.binance.com/api/v3/klines?symbol=BTCEUR&interval=4h&limit=42')
-      ]);
-      const tEur = await tEurRes.json();
-      const tUsd = await tUsdRes.json();
-      const klines = await kRes.json();
+  // ==================== 5. AGENDA ANNIVERSAIRES (.ICS / APPS SCRIPT / MANUEL) ====================
+  let remoteBirthdays = [];
 
-      const price = Number(tEur.lastPrice);
-      const usdPrice = Number(tUsd.price);
-      const pct = Number(tEur.priceChangePercent);
-      const diffEur = Number(tEur.priceChange);
-      const isUp = pct >= 0;
+  function openBdayModal() {
+    document.getElementById('cfgBdayUrl').value = localStorage.getItem('bday_url') || '';
+    document.getElementById('cfgBdayFilter').value = localStorage.getItem('bday_filter') || 'all';
+    document.getElementById('cfgBdayManual').value = localStorage.getItem('bday_manual') || '';
+    document.getElementById('bdayModalMsg').textContent = '';
+    document.getElementById('bdayModal').style.display = 'flex';
+  }
 
-      const fmtEur = function(n) { return Math.round(n).toLocaleString('fr-FR') + ' €'; };
-      document.getElementById('btcPrice').textContent = fmtEur(price);
-      document.getElementById('btcUsdSub').textContent = 'BTC/EUR • ' + Math.round(usdPrice).toLocaleString('fr-FR') + ' $';
+  function closeBdayModal() {
+    document.getElementById('bdayModal').style.display = 'none';
+  }
 
-      const chgEl = document.getElementById('btcChange');
-      chgEl.textContent = (isUp ? '+' : '') + pct.toFixed(2) + ' %';
-      chgEl.className = 'fin-change ' + (isUp ? 'chg-up' : 'chg-down');
+  async function saveBdayConfig() {
+    const url = document.getElementById('cfgBdayUrl').value.trim();
+    const filter = document.getElementById('cfgBdayFilter').value;
+    const manual = document.getElementById('cfgBdayManual').value;
 
-      document.getElementById('btcLow').textContent = fmtEur(Number(tEur.lowPrice));
-      document.getElementById('btcHigh').textContent = fmtEur(Number(tEur.highPrice));
-      document.getElementById('btcDiffEur').textContent = (diffEur >= 0 ? '+' : '') + fmtEur(diffEur);
+    localStorage.setItem('bday_url', url);
+    localStorage.setItem('bday_filter', filter);
+    localStorage.setItem('bday_manual', manual);
 
-      const closes = klines.map(function(k) { return Number(pick(k, 4)); });
-      if (closes.length > 1) {
-        const min7 = Math.min.apply(null, closes);
-        const max7 = Math.max.apply(null, closes);
-        document.getElementById('btcRange7d').textContent = Math.round(min7).toLocaleString('fr-FR') + '€ – ' + Math.round(max7).toLocaleString('fr-FR') + '€';
-        renderSparkline('btcSpark', closes, closes[closes.length - 1] >= closes[0]);
+    document.getElementById('bdayModalMsg').textContent = 'Synchronisation en cours...';
+    await syncBirthdays();
+    closeBdayModal();
+  }
+
+  function cleanBirthdayName(rawTitle) {
+    let s = String(rawTitle || '').replace(/\\,/g, ',').replace(/\\;/g, ';').replace(/\\n/g, ' ').trim();
+    s = s.replace(/^(anniversaire\s+de\s+|anniversaire\s+d'|anniversaire\s+|birthday\s+of\s+|🎂\s*)/i, '').trim();
+    s = s.replace(/\s*-\s*anniversaire$/i, '').trim();
+    return s || rawTitle.trim();
+  }
+
+  function parseManualBirthdays(text) {
+    const list = [];
+    String(text || '').split(/\r?\n/).forEach(function(line) {
+      const m = line.trim().match(/^(\d{1,2})[\/\-](\d{1,2})\s+(.+?)(?:\s+\(?((?:19|20)\d{2})\)?)?$/);
+      if (m) {
+        const day = Number(pick(m, 1));
+        const month = Number(pick(m, 2));
+        const name = pick(m, 3).trim();
+        const year = pick(m, 4) ? Number(pick(m, 4)) : null;
+        if (month >= 1 && month <= 12 && day >= 1 && day <= 31 && name) {
+          list.push({ name: name, day: day, month: month, birthYear: year });
+        }
       }
-      document.getElementById('btcSyncTime').textContent = new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+    });
+    return list;
+  }
+
+  function parseIcsBirthdays(icsText, filterMode) {
+    const unfolded = String(icsText || '').replace(/\r\n[ \t]/g, '').replace(/\n[ \t]/g, '');
+    const blocks = unfolded.split('BEGIN:VEVENT').slice(1);
+    const results = [];
+
+    blocks.forEach(function(blk) {
+      const sumMatch = blk.match(/^SUMMARY(?:;[^:]*)?:(.*)$/m);
+      const dtMatch = blk.match(/^DTSTART(?:;[^:]*)?:(\d{4})(\d{2})(\d{2})(?:T(\d{2})(\d{2})(\d{2})(Z)?)?/m);
+      if (!sumMatch || !dtMatch) return;
+
+      const rawSummary = pick(sumMatch, 1).trim();
+      if (filterMode === 'keyword' && !/anniv|🎂|🎉|birthday|fête/i.test(rawSummary)) return;
+
+      let month = Number(pick(dtMatch, 2));
+      let day = Number(pick(dtMatch, 3));
+
+      // Si horodatage UTC (ex: 20261209T230000Z = 10 déc. 00h00 à Paris), conversion locale
+      if (pick(dtMatch, 4) && pick(dtMatch, 7) === 'Z') {
+        const utcDate = new Date(Date.UTC(
+          Number(pick(dtMatch, 1)),
+          month - 1,
+          day,
+          Number(pick(dtMatch, 4)),
+          Number(pick(dtMatch, 5)),
+          Number(pick(dtMatch, 6))
+        ));
+        month = utcDate.getMonth() + 1;
+        day = utcDate.getDate();
+      }
+
+      const yearInTitle = rawSummary.match(/\b((?:19|20)\d{2})\b/);
+      const birthYear = yearInTitle ? Number(pick(yearInTitle, 1)) : null;
+      const cleanName = cleanBirthdayName(rawSummary.replace(/\(\s*(?:19|20)\d{2}\s*\)/g, ''));
+
+      results.push({ name: cleanName, day: day, month: month, birthYear: birthYear });
+    });
+
+    return results;
+  }
+
+  async function fetchRemoteCalendarText(url) {
+    const strategies = [
+      async function() {
+        const r = await fetchWithTimeout(url, 5000);
+        return await r.text();
+      },
+      async function() {
+        const r = await fetchWithTimeout('https://api.allorigins.win/get?disableCache=true&url=' + encodeURIComponent(url), 5500);
+        const wrap = await r.json();
+        return wrap.contents;
+      },
+      async function() {
+        const r = await fetchWithTimeout('https://corsproxy.io/?url=' + encodeURIComponent(url), 5500);
+        return await r.text();
+      },
+      async function() {
+        const r = await fetchWithTimeout('https://api.codetabs.com/v1/proxy?quest=' + url, 5500);
+        return await r.text();
+      }
+    ];
+
+    for (let i = 0; i < strategies.length; i++) {
+      try {
+        const txt = await pick(strategies, i)();
+        if (txt && (txt.indexOf('BEGIN:VCALENDAR') !== -1 || txt.trim().indexOf('[') === 0)) {
+          return txt;
+        }
+      } catch (e) {}
+    }
+    throw new Error('Agenda inaccessible');
+  }
+
+  async function syncBirthdays() {
+    const cached = localStorage.getItem('bday_remote_cache');
+    if (cached && !remoteBirthdays.length) {
+      try { remoteBirthdays = JSON.parse(cached); } catch (e) {}
+    }
+    renderBirthdays();
+
+    const url = (localStorage.getItem('bday_url') || '').trim();
+    const filter = localStorage.getItem('bday_filter') || 'all';
+    const stateEl = document.getElementById('bdaySyncState');
+    const statusEl = document.getElementById('bdayStatus');
+
+    if (!url) {
+      stateEl.textContent = '● Local';
+      stateEl.style.color = 'var(--muted)';
+      statusEl.textContent = 'Liste locale active (⚙️ pour lier Google Agenda)';
+      return;
+    }
+
+    stateEl.textContent = '● Synchro...';
+    try {
+      const raw = await fetchRemoteCalendarText(url);
+      if (raw.trim().indexOf('[') === 0) {
+        const arr = JSON.parse(raw);
+        remoteBirthdays = arr.map(function(it) {
+          return {
+            name: cleanBirthdayName(it.name || it.title || 'Contact'),
+            day: Number(it.day),
+            month: Number(it.month),
+            birthYear: it.year ? Number(it.year) : null
+          };
+        });
+      } else {
+        remoteBirthdays = parseIcsBirthdays(raw, filter);
+      }
+
+      localStorage.setItem('bday_remote_cache', JSON.stringify(remoteBirthdays));
+      stateEl.textContent = '● Agenda OK';
+      stateEl.style.color = 'var(--green)';
+      statusEl.textContent = '✅ Agenda synchronisé (' + new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }) + ')';
+      renderBirthdays();
     } catch (e) {
-      document.getElementById('btcSyncTime').textContent = '⚠️ Erreur';
+      stateEl.textContent = cached ? '● Cache' : '⚠️ Erreur';
+      stateEl.style.color = cached ? 'var(--yellow)' : 'var(--orange)';
+      statusEl.textContent = '⚠️ Lecture agenda indisponible (vérifie l\'URL .ics)';
     }
   }
 
-  // ==================== 5. DAIKIN ONECTA ====================
+  function computeUpcomingBirthdays() {
+    const manual = parseManualBirthdays(localStorage.getItem('bday_manual') || '');
+    const merged = remoteBirthdays.concat(manual);
+    const seen = {};
+    const now = new Date();
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const upcoming = [];
+
+    merged.forEach(function(item) {
+      if (!item || !item.name || !item.month || !item.day) return;
+      const key = item.name.toLowerCase() + '|' + item.month + '-' + item.day;
+      if (Reflect.get(seen, key)) return;
+      Reflect.set(seen, key, true);
+
+      let targetYear = today.getFullYear();
+      let candidate = new Date(targetYear, item.month - 1, item.day);
+      // Gestion du 29 février les années non bissextiles
+      if (item.month === 2 && item.day === 29 && candidate.getMonth() !== 1) {
+        candidate = new Date(targetYear, 1, 28);
+      }
+      if (candidate.getTime() < today.getTime()) {
+        targetYear += 1;
+        candidate = new Date(targetYear, item.month - 1, item.day);
+        if (item.month === 2 && item.day === 29 && candidate.getMonth() !== 1) {
+          candidate = new Date(targetYear, 1, 28);
+        }
+      }
+
+      const daysUntil = Math.round((candidate.getTime() - today.getTime()) / 86400000);
+      const turningAge = (item.birthYear && targetYear > item.birthYear) ? (targetYear - item.birthYear) : null;
+
+      upcoming.push({
+        name: item.name,
+        dateObj: candidate,
+        daysUntil: daysUntil,
+        age: turningAge
+      });
+    });
+
+    upcoming.sort(function(a, b) { return a.daysUntil - b.daysUntil; });
+    return upcoming;
+  }
+
+  function renderBirthdays() {
+    const list = computeUpcomingBirthdays();
+    const hero = document.getElementById('bdayHero');
+    const ico = document.getElementById('bdayHeroIco');
+    const kicker = document.getElementById('bdayHeroKicker');
+    const nameEl = document.getElementById('bdayHeroName');
+    const dateEl = document.getElementById('bdayHeroDate');
+    const pillEl = document.getElementById('bdayHeroPill');
+    const wrap = document.getElementById('bdayListWrap');
+
+    if (!list.length) {
+      hero.className = 'bday-hero';
+      ico.textContent = '🎂';
+      kicker.textContent = 'Prochain anniversaire';
+      nameEl.textContent = 'Aucun anniversaire';
+      dateEl.textContent = 'Appuie sur ⚙️ pour connecter ton agenda';
+      pillEl.textContent = '--';
+      wrap.className = 'bday-empty';
+      wrap.innerHTML = 'Colle ton lien iCal Google Agenda (.ics) ou ajoute tes dates dans ⚙️';
+      return;
+    }
+
+    // Regrouper si plusieurs personnes fêtent leur anniversaire le même jour
+    const first = pick(list, 0);
+    const sameDay = list.filter(function(x) { return x.daysUntil === first.daysUntil; });
+    const heroNames = sameDay.map(function(x) {
+      return x.age ? (x.name + ' (' + x.age + ' ans)') : x.name;
+    }).join(' & ');
+    const dateStr = first.dateObj.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
+
+    if (first.daysUntil === 0) {
+      hero.className = 'bday-hero bday-today';
+      ico.textContent = '🥳';
+      kicker.textContent = 'Joyeux anniversaire !';
+      nameEl.textContent = heroNames;
+      dateEl.textContent = 'Aujourd\'hui • ' + dateStr;
+      pillEl.textContent = 'JOUR J';
+    } else if (first.daysUntil === 1) {
+      hero.className = 'bday-hero bday-soon';
+      ico.textContent = '🎉';
+      kicker.textContent = 'Attention, c\'est demain !';
+      nameEl.textContent = heroNames;
+      dateEl.textContent = 'Demain • ' + dateStr;
+      pillEl.textContent = 'DEMAIN';
+    } else {
+      hero.className = first.daysUntil <= 7 ? 'bday-hero bday-soon' : 'bday-hero';
+      ico.textContent = '🎂';
+      kicker.textContent = 'Prochain anniversaire';
+      nameEl.textContent = heroNames;
+      dateEl.textContent = dateStr;
+      pillEl.textContent = 'J-' + first.daysUntil;
+    }
+
+    const others = list.slice(sameDay.length, sameDay.length + 3);
+    if (!others.length) {
+      wrap.className = 'bday-empty';
+      wrap.innerHTML = 'Aucun autre anniversaire à venir';
+      return;
+    }
+
+    wrap.className = 'bday-list';
+    wrap.innerHTML = others.map(function(it) {
+      const dShort = it.dateObj.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' });
+      const ageTxt = it.age ? ' • ' + it.age + ' ans' : '';
+      return '<div class="bday-row">'
+        + '<div class="bday-row-left"><span class="bday-row-name">' + it.name + '</span><span class="bday-row-date">' + dShort + ageTxt + '</span></div>'
+        + '<span class="bday-row-tag">J-' + it.daysUntil + '</span>'
+        + '</div>';
+    }).join('');
+  }
+
+  // ==================== 6. DAIKIN ONECTA ====================
   const acState = [
     { power: 'off', mode: 'heating', target: 20.0 },
     { power: 'off', mode: 'heating', target: 20.0 }
@@ -1496,16 +1876,16 @@
 
   fetchWeather();
   fetchAirAndPollen();
-  fetchBitcoin();
   fetchAirLiquide();
+  syncBirthdays();
   refreshOnectaStates();
 
   setInterval(updateClockAndTrash, 1000);
-  setInterval(fetchBitcoin, 60 * 1000);
   setInterval(fetchAirLiquide, 5 * 60 * 1000);
   setInterval(fetchWeather, 10 * 60 * 1000);
   setInterval(fetchAirAndPollen, 30 * 60 * 1000);
   setInterval(refreshOnectaStates, 20 * 60 * 1000);
+  setInterval(syncBirthdays, 60 * 60 * 1000); // Agenda actualisé chaque heure
 </script>
 </body>
 </html>
